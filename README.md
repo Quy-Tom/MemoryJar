@@ -29,10 +29,3 @@ The app is offline and uses versioned JSON persistence with atomic writes and ba
 - Local photo attachments, settings, backups and Connected Jar import/export.
 - Centralized animation and cached asset rendering.
 
-Manual desktop verification items and known limitations are tracked in `IMPLEMENTATION_STATUS.md` and `PHASE8_BACKLOG.md`.
-
-## Development files
-
-- `AGENTS.md` — repository development instructions.
-- `ASSET_SPEC.md` — asset contracts.
-- `.gitignore` — excludes build output, IDE files, local data and generated profiling/package artifacts.
