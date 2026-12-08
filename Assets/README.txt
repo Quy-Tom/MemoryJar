@@ -1,1 +1,0 @@
-Original synthesized audio for Memory Jar. No third-party samples. Ambient and spirit sounds are stylized synthesis, not field recordings. MP3 encoder/player may introduce loop gaps. Music normalized with ffmpeg loudnorm target -14 LUFS; actual playback loudness and WPF looping not tested. All WAV 44.1 kHz PCM. Music stereo.

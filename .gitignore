@@ -39,6 +39,9 @@ tmp-profile.json
 profile.json
 PERFORMANCE*.md
 PERFORMANCE*.json
+*.md
+*.txt
+!README.md
 .tmp/
 [Ll]og/
 [Ll]ogs/
