@@ -37,6 +37,8 @@ bld/
 [Aa]rtifacts/
 tmp-profile.json
 profile.json
+PERFORMANCE*.md
+PERFORMANCE*.json
 .tmp/
 [Ll]og/
 [Ll]ogs/
