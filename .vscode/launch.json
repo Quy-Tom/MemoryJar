@@ -1,0 +1,6 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Launch Memory Jar", "type": "coreclr", "request": "launch", "program": "${workspaceFolder}/bin/Debug/net10.0-windows/MemoryJar.exe", "cwd": "${workspaceFolder}", "preLaunchTask": "build", "stopAtEntry": false }
+  ]
+}

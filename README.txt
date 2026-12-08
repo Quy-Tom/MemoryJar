@@ -1,0 +1,1 @@
+Prototype assets extracted from AI-generated concept atlas. Alpha is estimated, not original; possible halos, low native resolution, imperfect frame alignment and layer placement. Exact output dimensions and paths are provided; test in renderer before production. Copy Assets into project. Jar/jar_glass_front.png follows literal specification; confirm renderer path.

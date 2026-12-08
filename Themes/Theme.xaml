@@ -1,0 +1,255 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    <SolidColorBrush x:Key="InkBrush" Color="#33243F"/>
+    <SolidColorBrush x:Key="MutedInkBrush" Color="#BDA7BF"/>
+    <SolidColorBrush x:Key="CreamBrush" Color="#FFF7E8"/>
+    <SolidColorBrush x:Key="DeepPlumBrush" Color="#21162D"/>
+    <SolidColorBrush x:Key="PlumBrush" Color="#60466F"/>
+    <SolidColorBrush x:Key="LavenderBrush" Color="#A98EBB"/>
+    <SolidColorBrush x:Key="PinkBrush" Color="#E7A0A5"/>
+    <SolidColorBrush x:Key="GoldBrush" Color="#F2C77D"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#D66B77"/>
+    <DataTemplate x:Key="EmotionOptionTemplate"><TextBlock Text="{Binding Label}" Foreground="#FFF4E8" Padding="2,1"/></DataTemplate>
+    <Geometry x:Key="IconMinimize">M 3,10 L 13,10</Geometry>
+    <Geometry x:Key="IconMaximize">M 3,3 L 13,3 L 13,13 L 3,13 Z</Geometry>
+    <Geometry x:Key="IconRestore">M 5,5 L 13,5 L 13,13 L 5,13 Z M 3,3 L 11,3 L 11,5 M 3,3 L 3,11 L 5,11</Geometry>
+    <Geometry x:Key="IconClose">M 3,3 L 13,13 M 13,3 L 3,13</Geometry>
+    <Geometry x:Key="IconBack">M 12,2 L 5,8 L 12,14 M 5,8 L 15,8</Geometry>
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Foreground" Value="{StaticResource CreamBrush}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    </Style>
+    <Style TargetType="ToolTip">
+        <Setter Property="Background" Value="#352642"/>
+        <Setter Property="Foreground" Value="{StaticResource CreamBrush}"/>
+        <Setter Property="BorderBrush" Value="#896A8D"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style x:Key="ButtonBase" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource CreamBrush}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="14,9"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding Tag}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}"/></Border></ControlTemplate></Setter.Value>
+        </Setter>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Tag" Value="10"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#5B3D69"/><Setter Property="BorderBrush" Value="#B78EB8"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#3B2948"/><Setter Property="Padding" Value="14,10,14,8"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="PrimaryButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button">
+        <Setter Property="Background" Value="#9D5571"/><Setter Property="BorderBrush" Value="#D78EA1"/><Setter Property="FontWeight" Value="SemiBold"/>
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#B86782"/><Setter Property="BorderBrush" Value="#F2C77D"/></Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="SecondaryButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button"><Setter Property="Background" Value="#3B2948"/><Setter Property="BorderBrush" Value="#775A80"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#513A60"/></Trigger></Style.Triggers></Style>
+    <Style x:Key="IconButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button"><Setter Property="Width" Value="38"/><Setter Property="Height" Value="34"/><Setter Property="Padding" Value="0"/><Setter Property="Tag" Value="9"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/></Style>
+    <Style x:Key="ChromeButton" BasedOn="{StaticResource IconButton}" TargetType="Button"><Setter Property="Foreground" Value="#FFF3DE"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Tag" Value="0"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#6F5278"/><Setter Property="BorderBrush" Value="#CDA8C4"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#432F51"/></Trigger></Style.Triggers></Style>
+    <Style x:Key="CloseButton" BasedOn="{StaticResource ChromeButton}" TargetType="Button"><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#A94F62"/><Setter Property="BorderBrush" Value="#F3A0A7"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#7C3348"/></Trigger></Style.Triggers></Style>
+    <Style x:Key="BackButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button"><Setter Property="Background" Value="#33233F"/><Setter Property="BorderBrush" Value="#785E80"/><Setter Property="Padding" Value="12,8"/><Setter Property="Tag" Value="12"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#51385C"/><Setter Property="BorderBrush" Value="#D7A8B6"/></Trigger></Style.Triggers></Style>
+    <Style x:Key="NavButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button"><Setter Property="Foreground" Value="#D5BFD4"/><Setter Property="Padding" Value="12,8"/><Setter Property="Tag" Value="9"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#3C2A4A"/><Setter Property="Foreground" Value="#FFF4DE"/></Trigger></Style.Triggers></Style>
+    <Style x:Key="FooterButton" BasedOn="{StaticResource NavButton}" TargetType="Button"><Setter Property="Padding" Value="8,5"/><Setter Property="Margin" Value="0,0,8,0"/></Style>
+    <Style x:Key="SelectedFooterButton" BasedOn="{StaticResource FooterButton}" TargetType="Button"><Setter Property="Background" Value="#51365E"/><Setter Property="Foreground" Value="#FFF4DE"/><Setter Property="BorderBrush" Value="#A8799A"/></Style>
+    <Style x:Key="WarmButton" BasedOn="{StaticResource PrimaryButton}" TargetType="Button"><Setter Property="Padding" Value="18,10"/></Style>
+    <Style x:Key="SpiritProfileButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button">
+        <Setter Property="Background" Value="#422C50"/>
+        <Setter Property="BorderBrush" Value="#D6A867"/>
+        <Setter Property="Foreground" Value="#FFF4E8"/>
+        <Setter Property="Padding" Value="12,7"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Tag" Value="12"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#654363"/>
+                <Setter Property="BorderBrush" Value="#F2C77D"/>
+                <Setter Property="Foreground" Value="#FFF8EA"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#30203B"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="JarSlotButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button"><Setter Property="Padding" Value="0"/><Setter Property="Tag" Value="0"/><Setter Property="Width" Value="170"/><Setter Property="Height" Value="215"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#140D1C" BlurRadius="16" ShadowDepth="8" Opacity="0.5"/></Setter.Value></Setter><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="BorderBrush" Value="#F2C77D"/><Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#F2C77D" BlurRadius="22" ShadowDepth="0" Opacity="0.7"/></Setter.Value></Setter><Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1.04" ScaleY="1.04"/></Setter.Value></Setter><Setter Property="RenderTransformOrigin" Value="0.5,0.8"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.8"/></Trigger></Style.Triggers></Style>
+    <Style x:Key="DialogTextBox" TargetType="TextBox"><Setter Property="Background" Value="#FFF8EA"/><Setter Property="Foreground" Value="#33243F"/><Setter Property="BorderBrush" Value="#C89DB0"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="12,9"/><Setter Property="FontSize" Value="14"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8"><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/></Border></ControlTemplate></Setter.Value></Setter><Style.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#9D5571"/></Trigger></Style.Triggers></Style>
+    <Style x:Key="CozyCheckBox" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="#33243F"/><Setter Property="Background" Value="#FFF8EA"/><Setter Property="BorderBrush" Value="#A68BA8"/><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="8,5"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><Grid MinHeight="30"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border x:Name="Box" Width="18" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" CornerRadius="4"/><Path x:Name="CheckMark" Grid.Column="0" Width="18" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center" Data="M 4,9 L 8,13 L 15,5" Stroke="#FFF8EA" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/><TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{TemplateBinding Content}" Foreground="#33243F" FontSize="13" TextWrapping="Wrap"/></Grid><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="Background" Value="#795575"/><Setter TargetName="Box" Property="BorderBrush" Value="#F2C77D"/><Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#9D5571"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="CozyComboBoxItem" TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="#FFF4E8"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#594264"/><Setter Property="Foreground" Value="#FFF4E8"/></Trigger>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#795575"/><Setter Property="Foreground" Value="#FFF4E8"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#9B8BA2"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="CozyComboBox" TargetType="ComboBox">
+        <Setter Property="Background" Value="#30243D"/>
+        <Setter Property="Foreground" Value="#FFF4E8"/>
+        <Setter Property="BorderBrush" Value="#A68BA8"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="MinHeight" Value="36"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource CozyComboBoxItem}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton x:Name="ToggleButton" Focusable="False" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                                        <Grid>
+                                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Left" VerticalAlignment="Center" Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}" ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}"/>
+                                            <Path Data="M 0,0 L 8,0 L 4,5 Z" Fill="#FFF4E8" Width="8" Height="5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#594264"/><Setter Property="BorderBrush" Value="#D0B2D1"/></Trigger>
+                                        <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#795575"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <Popup x:Name="Popup" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=ToggleButton}" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False" PopupAnimation="Slide">
+                            <Border Background="#3C2D49" BorderBrush="#A68BA8" BorderThickness="1" CornerRadius="8" MinWidth="{Binding ActualWidth, ElementName=ToggleButton}">
+                                <ScrollViewer MaxHeight="280" CanContentScroll="True"><ItemsPresenter/></ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CozyCalendarDayButton" TargetType="CalendarDayButton">
+        <Setter Property="Foreground" Value="#33243F"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CalendarDayButton">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5"
+                            Width="{TemplateBinding Width}"
+                            Height="{TemplateBinding Height}">
+                        <TextBlock x:Name="DayNumber"
+                                   Text="{TemplateBinding Content}"
+                                   Foreground="#33243F"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   TextAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="DayNumber" Property="Foreground" Value="#33243F"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="DayNumber" Property="Foreground" Value="#FFF8EA"/>
+                        </Trigger>
+                        <Trigger Property="IsInactive" Value="True">
+                            <Setter TargetName="DayNumber" Property="Foreground" Value="#60466F"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E7A0A5"/><Setter Property="Foreground" Value="#33243F"/></Trigger>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#9D5571"/><Setter Property="Foreground" Value="#FFF8EA"/></Trigger>
+            <Trigger Property="IsToday" Value="True"><Setter Property="BorderBrush" Value="#F2C77D"/><Setter Property="BorderThickness" Value="1"/></Trigger>
+            <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="#A98EBB"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="CozyCalendarButton" TargetType="CalendarButton">
+        <Setter Property="Foreground" Value="#33243F"/>
+        <Setter Property="Background" Value="#FFF8EA"/>
+        <Setter Property="BorderBrush" Value="#C89DB0"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="6,4"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E7A0A5"/><Setter Property="Foreground" Value="#33243F"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#A98EBB"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="CozyCalendar" TargetType="Calendar">
+        <Setter Property="Width" Value="286"/>
+        <Setter Property="Height" Value="264"/>
+        <Setter Property="Background" Value="#FFF8EA"/>
+        <Setter Property="Foreground" Value="#33243F"/>
+        <Setter Property="BorderBrush" Value="#C89DB0"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="CalendarDayButtonStyle" Value="{StaticResource CozyCalendarDayButton}"/>
+        <Setter Property="CalendarButtonStyle" Value="{StaticResource CozyCalendarButton}"/>
+    </Style>
+    <Style TargetType="DatePickerTextBox">
+        <Setter Property="Background" Value="#FFF8EA"/>
+        <Setter Property="Foreground" Value="#33243F"/>
+        <Setter Property="BorderBrush" Value="#C89DB0"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style x:Key="CozyDatePicker" TargetType="DatePicker">
+        <Setter Property="Background" Value="#FFF8EA"/>
+        <Setter Property="Foreground" Value="#33243F"/>
+        <Setter Property="BorderBrush" Value="#C89DB0"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="MinHeight" Value="36"/>
+        <Setter Property="CalendarStyle" Value="{StaticResource CozyCalendar}"/>
+    </Style>
+    <Style x:Key="DialogBorder" TargetType="Border"><Setter Property="Background" Value="#FFF8EA"/><Setter Property="BorderBrush" Value="#CFA7B0"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="16"/><Setter Property="Padding" Value="24"/></Style>
+    <Style x:Key="DeleteActionButton" BasedOn="{StaticResource SecondaryButton}" TargetType="Button">
+        <Setter Property="Background" Value="#7C3348"/>
+        <Setter Property="BorderBrush" Value="#D98A96"/>
+        <Setter Property="Foreground" Value="#FFF4E8"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#A94F62"/><Setter Property="BorderBrush" Value="#F3A0A7"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#61263A"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="JarDeleteIconButton" BasedOn="{StaticResource ButtonBase}" TargetType="Button">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#FFF4E8"/>
+        <Setter Property="FontSize" Value="19"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Tag" Value="0"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#6B4057"/><Setter Property="BorderBrush" Value="Transparent"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#8A4D65"/><Setter Property="BorderBrush" Value="Transparent"/></Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

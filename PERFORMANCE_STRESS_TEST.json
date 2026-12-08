@@ -1,0 +1,15 @@
+{
+  "phase": "8.3.6",
+  "status": "NOT_COMPLETED_IN_THIS_ENVIRONMENT",
+  "reason": "The available bounded profiler does not provide a reliable long-run termination/probe handoff for the WPF process; no long-run numbers are invented.",
+  "requestedScenarios": {
+    "memoryRoomIdle5Minutes": "NOT VERIFIED",
+    "activeWorld30Fps10Minutes": "NOT VERIFIED",
+    "activeWorld60Fps5Minutes": "NOT VERIFIED",
+    "minimized5Minutes": "NOT VERIFIED",
+    "restored2Minutes": "NOT VERIFIED",
+    "navigationStress": "NOT VERIFIED",
+    "audioEnabled": "NOT VERIFIED"
+  },
+  "boundedSmoke": { "status": "COMPLETED", "fixtureJars": 3, "theme": "Galaxy", "fps": 15, "warmupSeconds": 1, "requestedSampleSeconds": 2, "note": "Process launched and was terminated; probe output was unavailable after close, so no metrics are reported." }
+}

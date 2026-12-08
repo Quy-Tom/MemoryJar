@@ -1,0 +1,1 @@
+Sparse procedural lighting overlays; original terrain and backgrounds unchanged. Keep Ocean runtime opacity .22 initially; tune after desktop inspection. Shared glass optional: correct AssetCatalog path only after verifying no baked duplicate rim. Existing theme reflections reduced and edge-masked. No native detail upgrade.
